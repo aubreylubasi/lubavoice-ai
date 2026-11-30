@@ -41,7 +41,7 @@ tests/        core tests (Node) and end-to-end tests (Chrome + fake microphone)
 Develop: edit `web-src/`, run `python3 tools/build.py`, then `node tests/core.test.js`.
 End-to-end: `python3 tests/e2e_test.py some_voice.wav` (needs Playwright and Chrome).
 
-The APK is signed with `android/app/lubavoice.keystore` (password `lubavoice`), so every new build installs over the previous one. That key is public, which is fine for a personal sideloaded app. For a Play Store release, use a private key instead.
+The APK is signed with one private key, so every new build installs over the previous one. The key is not in this repo: GitHub Actions loads it from the secrets `LUBAVOICE_KEYSTORE_B64`, `LUBAVOICE_KEYSTORE_PASSWORD`, `LUBAVOICE_KEY_ALIAS` and `LUBAVOICE_KEY_PASSWORD`. Builds from before 30 Nov 2026 used an old public key: uninstall those once before installing a new one.
 
 ## Privacy
 

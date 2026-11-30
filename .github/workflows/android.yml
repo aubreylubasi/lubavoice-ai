@@ -39,8 +39,23 @@ jobs:
         with:
           gradle-version: '8.14.3'
 
+      - name: Load the signing key from secrets
+        env:
+          KS: ${{ secrets.LUBAVOICE_KEYSTORE_B64 }}
+        run: |
+          if [ -z "$KS" ]; then
+            echo "::error::No signing key. Add LUBAVOICE_KEYSTORE_B64, LUBAVOICE_KEYSTORE_PASSWORD, LUBAVOICE_KEY_ALIAS and LUBAVOICE_KEY_PASSWORD under Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          echo "$KS" | base64 -d > "$RUNNER_TEMP/lubavoice.keystore"
+          echo "LUBAVOICE_KEYSTORE=$RUNNER_TEMP/lubavoice.keystore" >> "$GITHUB_ENV"
+
       - name: Build APK
         working-directory: android
+        env:
+          LUBAVOICE_KEYSTORE_PASSWORD: ${{ secrets.LUBAVOICE_KEYSTORE_PASSWORD }}
+          LUBAVOICE_KEY_ALIAS: ${{ secrets.LUBAVOICE_KEY_ALIAS }}
+          LUBAVOICE_KEY_PASSWORD: ${{ secrets.LUBAVOICE_KEY_PASSWORD }}
         run: gradle :app:assembleRelease --no-daemon --stacktrace 2>&1 | tee ../build.log
 
       - name: Publish to Releases

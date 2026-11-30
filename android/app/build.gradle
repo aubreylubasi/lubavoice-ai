@@ -17,21 +17,22 @@ android {
     }
 
     // One fixed key so new versions install over old ones (your progress stays on the phone).
+    // The key is never kept in the repo. GitHub Actions rebuilds it from the secrets
+    // LUBAVOICE_KEYSTORE_B64, LUBAVOICE_KEYSTORE_PASSWORD, LUBAVOICE_KEY_ALIAS and
+    // LUBAVOICE_KEY_PASSWORD. For a local build, set the same names
+    // (LUBAVOICE_KEYSTORE is the path to your .keystore file).
     signingConfigs {
         lubavoice {
-            storeFile file('lubavoice.keystore')
-            storePassword 'lubavoice'
-            keyAlias 'lubavoice'
-            keyPassword 'lubavoice'
+            storeFile System.getenv('LUBAVOICE_KEYSTORE') ? file(System.getenv('LUBAVOICE_KEYSTORE')) : null
+            storePassword System.getenv('LUBAVOICE_KEYSTORE_PASSWORD')
+            keyAlias System.getenv('LUBAVOICE_KEY_ALIAS')
+            keyPassword System.getenv('LUBAVOICE_KEY_PASSWORD')
         }
     }
 
     buildTypes {
         release {
             minifyEnabled false
-            signingConfig signingConfigs.lubavoice
-        }
-        debug {
             signingConfig signingConfigs.lubavoice
         }
     }
