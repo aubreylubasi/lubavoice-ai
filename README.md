@@ -46,3 +46,7 @@ The APK is signed with one private key, so every new build installs over the pre
 ## Privacy
 
 Everything stays on your device: your text, recordings and progress. The app has no internet permission, no accounts and no tracking. Full policy: [aubreylubasi.dev/privacy.html](https://aubreylubasi.dev/privacy.html#lubavoice-ai). Terms: [aubreylubasi.dev/terms.html](https://aubreylubasi.dev/terms.html).
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
